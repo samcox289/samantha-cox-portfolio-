@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samantha Cox — Marketing Leader & Agency Principal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0d;
+    --ink-soft:#141416;
+    --ink-softer:#1d1d20;
+    --paper:#ffffff;
+    --paper-dim:#f0f0f0;
+    --brass:#e5127d;
+    --teal:#f2eef0;
+    --ember:#a80c5b;
+    --text-light:#f4f2f3;
+    --text-muted:#96919a;
+    --line:rgba(244,242,243,0.14);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text-light);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  ::selection{background:var(--brass);color:var(--ink);}
+
+  /* ---------- App shell ---------- */
+  .app{
+    display:grid;
+    grid-template-columns:minmax(300px,380px) 1fr;
+    height:100dvh;
+    height:100vh;
+  }
+
+  /* ---------- HERO / LEFT PANEL ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(229,18,125,0.18), transparent 45%),
+      radial-gradient(circle at 90% 85%, rgba(244,242,243,0.06), transparent 50%),
+      var(--ink-soft);
+    border-right:1px solid var(--line);
+    padding:34px 30px 24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow-y:auto;
+  }
+  .hero-top{opacity:0;animation:riseIn .7s ease forwards;position:relative;}
+  .regmark{
+    position:absolute;
+    top:-6px;right:4px;
+    width:74px;height:74px;
+    opacity:0;
+    animation:regIn 1s ease forwards .4s;
+  }
+  .regmark circle{fill:none;stroke-width:1.3;}
+  .regmark line{stroke-width:1.3;}
+  .regmark .m1{stroke:var(--brass);}
+  .regmark .m2{stroke:var(--teal);}
+  .regmark .m3{stroke:var(--ember);}
+  .regmark .g1{animation:settle1 1.6s ease-out forwards .5s;}
+  .regmark .g2{animation:settle2 1.6s ease-out forwards .5s;}
+  .regmark .g3{animation:settle3 1.6s ease-out forwards .5s;}
+  @keyframes regIn{to{opacity:.9;}}
+  @keyframes settle1{from{transform:translate(-7px,-5px);}to{transform:translate(-1.5px,-1px);}}
+  @keyframes settle2{from{transform:translate(6px,4px);}to{transform:translate(1px,1.5px);}}
+  @keyframes settle3{from{transform:translate(-3px,6px);}to{transform:translate(0,0);}}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    position:relative;
+    z-index:1;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--brass);
+    box-shadow:0 0 0 3px rgba(229,18,125,.2);
+  }
+  h1{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:clamp(32px,4vw,44px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin:14px 0 6px;
+    color:var(--paper);
+    position:relative;
+    z-index:1;
+  }
+  .tagline{
+    font-size:15px;
+    line-height:1.5;
+    color:var(--text-muted);
+    max-width:34ch;
+    margin:0 0 20px;
+    position:relative;
+    z-index:1;
+  }
+  .role-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:6px;
+    position:relative;
+    z-index:1;
+  }
+  .pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.03em;
+    padding:7px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--text-light);
+    background:rgba(237,231,217,0.04);
+  }
+
+  /* Ticker */
+  .ticker-wrap{
+    margin-top:26px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    overflow:hidden;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+    animation-delay:.15s;
+  }
+  .ticker-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:8px;
+  }
+  .ticker{
+    display:flex;
+    width:max-content;
+    animation:scroll 28s linear infinite;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--teal);
+    white-space:nowrap;
+  }
+  .ticker span{padding-right:26px;}
+  .ticker span::after{content:"◆";color:var(--brass);margin-left:26px;opacity:.6;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  .hero-bottom{opacity:0;animation:riseIn .7s ease forwards;animation-delay:.25s;}
+  .contact-row{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:22px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+  }
+  .contact-row a{
+    color:var(--text-light);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:4px 0;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  .contact-row a:hover{color:var(--brass);border-color:var(--line);}
+  .contact-row .dot{color:var(--brass);}
+
+  .prompt-nudge{
+    display:none;
+    margin-top:18px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-muted);
+    align-items:center;
+    gap:6px;
+  }
+
+  /* ---------- CHAT PANEL ---------- */
+  .chat-panel{
+    display:flex;
+    flex-direction:column;
+    background:var(--ink);
+    min-width:0;
+  }
+  .chat-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 26px;
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+  }
+  .avatar{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:linear-gradient(145deg,var(--brass),var(--ember));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    color:var(--paper);
+    font-size:14px;
+    flex-shrink:0;
+    box-shadow:0 0 0 2px var(--ink), 0 0 10px rgba(229,18,125,.5), 0 0 18px rgba(168,12,91,.3);
+  }
+  .chat-header-text h2{
+    margin:0;
+    font-size:15px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    color:var(--paper);
+  }
+  .status{
+    font-size:12px;
+    color:var(--text-muted);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .status .live{
+    width:6px;height:6px;border-radius:50%;
+    background:#5ec98f;
+    box-shadow:0 0 0 3px rgba(94,201,143,.18);
+  }
+
+  .messages{
+    flex:1;
+    overflow-y:auto;
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    scroll-behavior:smooth;
+  }
+  .msg{
+    max-width:min(560px,80%);
+    padding:13px 16px;
+    border-radius:var(--radius);
+    font-size:14.5px;
+    line-height:1.55;
+    opacity:0;
+    transform:translateY(8px);
+    animation:msgIn .35s ease forwards;
+  }
+  .msg p{margin:0 0 10px;}
+  .msg p:last-child{margin-bottom:0;}
+  .msg ul{margin:8px 0;padding-left:18px;}
+  .msg li{margin-bottom:6px;}
+  .msg strong{color:var(--brass);}
+  @keyframes msgIn{to{opacity:1;transform:translateY(0);}}
+
+  .msg.bot{
+    align-self:flex-start;
+    background:var(--ink-softer);
+    border:1px solid var(--line);
+    border-top-left-radius:4px;
+    color:var(--text-light);
+  }
+  .msg.user{
+    align-self:flex-end;
+    background:var(--paper);
+    color:var(--ink);
+    border-top-right-radius:4px;
+    font-weight:500;
+  }
+  .msg.bot .meta, .msg.user .meta{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    opacity:.55;
+    margin-bottom:6px;
+  }
+
+  .typing{
+    align-self:flex-start;
+    display:flex;
+    gap:5px;
+    background:var(--ink-softer);
+    border:1px solid var(--line);
+    padding:14px 16px;
+    border-radius:var(--radius);
+    border-top-left-radius:4px;
+    width:fit-content;
+    opacity:0;
+    animation:msgIn .3s ease forwards;
+  }
+  .typing span{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--text-muted);
+    animation:bounce 1.1s infinite ease-in-out;
+  }
+  .typing span:nth-child(2){animation-delay:.15s;}
+  .typing span:nth-child(3){animation-delay:.3s;}
+  @keyframes bounce{
+    0%,60%,100%{transform:translateY(0);opacity:.4;}
+    30%{transform:translateY(-4px);opacity:1;}
+  }
+
+  /* Suggested chips */
+  .chips-row{
+    padding:0 26px 14px;
+    flex-shrink:0;
+  }
+  .chips-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:9px;
+  }
+  .chips{
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding-bottom:4px;
+    scrollbar-width:thin;
+  }
+  .chip{
+    flex-shrink:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    padding:9px 14px;
+    border-radius:999px;
+    border:1.5px solid var(--brass);
+    background:transparent;
+    color:var(--brass);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .chip:hover{
+    transform:translateY(-2px);
+    background:var(--brass);
+    color:#fff;
+  }
+  .chip:active{transform:translateY(0);}
+
+  /* Input row */
+  .input-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 26px 22px;
+    border-top:1px solid var(--line);
+    flex-shrink:0;
+  }
+  .input-row input{
+    flex:1;
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    color:var(--text-light);
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    padding:13px 16px;
+    border-radius:999px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .input-row input::placeholder{color:var(--text-muted);}
+  .input-row input:focus{
+    border-color:var(--brass);
+    box-shadow:0 0 0 3px rgba(229,18,125,0.18);
+  }
+  .icon-btn{
+    width:42px;height:42px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--ink-soft);
+    color:var(--text-light);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:background .2s, border-color .2s, transform .15s;
+  }
+  .icon-btn:hover{border-color:var(--brass);}
+  .icon-btn:active{transform:scale(.93);}
+  .icon-btn.mic.listening{
+    background:var(--ember);
+    border-color:var(--ember);
+    animation:pulse 1.2s infinite;
+  }
+  .icon-btn.send{
+    background:linear-gradient(145deg,var(--brass),var(--ember));
+    border:none;
+    color:var(--ink);
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(229,18,125,.5);}
+    70%{box-shadow:0 0 0 10px rgba(229,18,125,0);}
+    100%{box-shadow:0 0 0 0 rgba(229,18,125,0);}
+  }
+
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* Scrollbars */
+  .messages::-webkit-scrollbar, .hero::-webkit-scrollbar, .chips::-webkit-scrollbar{width:6px;height:6px;}
+  .messages::-webkit-scrollbar-thumb, .hero::-webkit-scrollbar-thumb{background:var(--ink-softer);border-radius:4px;}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:780px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100dvh;}
+    .hero{
+      border-right:none;
+      border-bottom:1px solid var(--line);
+      padding:22px 20px 16px;
+      max-height:44vh;
+    }
+    h1{font-size:30px;}
+    .tagline{max-width:none;}
+    .ticker-wrap{margin-top:16px;}
+    .contact-row{margin-top:14px;}
+    .messages{padding:18px;}
+    .chips-row{padding:0 18px 12px;}
+    .input-row{padding:12px 18px 18px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ HERO ============ -->
+  <aside class="hero">
+    <div class="hero-top">
+      <svg class="regmark" viewBox="0 0 74 74" aria-hidden="true">
+        <g class="g1"><circle class="m1" cx="37" cy="37" r="16"/><line class="m1" x1="37" y1="14" x2="37" y2="60"/><line class="m1" x1="14" y1="37" x2="60" y2="37"/></g>
+        <g class="g2"><circle class="m2" cx="37" cy="37" r="16"/><line class="m2" x1="37" y1="14" x2="37" y2="60"/><line class="m2" x1="14" y1="37" x2="60" y2="37"/></g>
+        <g class="g3"><circle class="m3" cx="37" cy="37" r="16"/><line class="m3" x1="37" y1="14" x2="37" y2="60"/><line class="m3" x1="14" y1="37" x2="60" y2="37"/></g>
+      </svg>
+      <div class="eyebrow">Marketing Leader &amp; Agency Principal</div>
+      <h1>Samantha<br>Cox</h1>
+      <p class="tagline">15 years turning data into demand for Fortune 500 brands — in-house at IDY Corp, and as principal behind Poise Graphics and Screaming Llama. Told here by an assistant trained on her actual work.</p>
+      <div class="role-pills">
+        <span class="pill">Open to Full-Time Leadership</span>
+        <span class="pill">Available for Consulting</span>
+      </div>
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker-label">Career Readout</div>
+      <div class="ticker" id="ticker">
+        <span>CLIENTS: BELL · XEROX · GSK · REXALL</span>
+        <span>#5 OF 20,000+ BROKERAGES</span>
+        <span>15% REVENUE ABOVE FORECAST</span>
+        <span>+20% YOY WEBSITE TRAFFIC</span>
+        <span>PRINCIPAL AT 2 AGENCIES</span>
+        <span>CLIENTS: BELL · XEROX · GSK · REXALL</span>
+        <span>#5 OF 20,000+ BROKERAGES</span>
+        <span>15% REVENUE ABOVE FORECAST</span>
+        <span>+20% YOY WEBSITE TRAFFIC</span>
+        <span>PRINCIPAL AT 2 AGENCIES</span>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="contact-row">
+        <a href="mailto:samcox289@gmail.com"><span class="dot">✉</span> samcox289@gmail.com</a>
+        <a href="https://linkedin.com/in/samanthacox-cm" target="_blank" rel="noopener"><span class="dot">in</span> linkedin.com/in/samanthacox-cm</a>
+        <a href="#" onclick="return false;"><span class="dot">◎</span> Mississauga, ON</a>
+      </div>
+      <div class="contact-row" style="margin-top:4px;">
+        <a href="https://www.idyprint.com" target="_blank" rel="noopener"><span class="dot">→</span> idyprint.com</a>
+        <a href="https://poisegraphics.com" target="_blank" rel="noopener"><span class="dot">→</span> poisegraphics.com</a>
+        <a href="https://screamingllama.ca" target="_blank" rel="noopener"><span class="dot">→</span> screamingllama.ca</a>
+      </div>
+      <div class="prompt-nudge" id="mobileNudge">↓ Ask the assistant anything below</div>
+    </div>
+  </aside>
+
+  <!-- ============ CHAT ============ -->
+  <main class="chat-panel">
+    <div class="chat-header">
+      <div class="avatar">SC</div>
+      <div class="chat-header-text">
+        <h2>Sam's Assistant</h2>
+        <div class="status"><span class="live"></span> Open-minded and ready to talk</div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+    <div class="chips-row">
+      <div class="chips-label">Try asking</div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="input-row">
+      <button class="icon-btn mic" id="micBtn" title="Ask with your voice" aria-label="Voice input">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <input type="text" id="userInput" placeholder="Ask about roles, projects, skills, fit…" autocomplete="off">
+      <button class="icon-btn send" id="sendBtn" aria-label="Send message">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </main>
+
+</div>
+
+<script>
+(function(){
+  const messagesEl = document.getElementById('messages');
+  const chipsEl = document.getElementById('chips');
+  const input = document.getElementById('userInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const micBtn = document.getElementById('micBtn');
+  const mobileNudge = document.getElementById('mobileNudge');
+
+  if (window.innerWidth <= 780) mobileNudge.style.display = 'flex';
+
+  // ---------- Content: intents ----------
+  const intents = [
+    {
+      id: 'roles',
+      keywords: ['role','position','job','targeting','target','next step','career move','looking for','hire for','title'],
+      html: `<p>She's open to <strong>two kinds of opportunities right now</strong>, and doesn't see them as a contradiction:</p>
+             <p><strong>Full-time leadership</strong> — Senior Digital Marketing Manager or Director of Growth Marketing roles, owning strategy across paid, organic, CRM and content rather than one channel. She joined <strong>IDY Corp</strong> in 2020 as Head of Marketing and Communications, and Operations was folded into her role later in her tenure as she took on budgeting, vendor relations and staff leadership — plus a Master of Arts in Marketing Digital Experience &amp; Innovation underway at Waterloo, aimed squarely at the next step up.</p>
+             <p><strong>Consulting &amp; agency work</strong> — as Principal behind <strong>Screaming Llama</strong> and the marketing lead behind <strong>Poise Graphics</strong>, she's already running client engagements for Fortune 500 brands. If it's project-based or fractional leadership rather than full-time, that's on the table too.</p>`
+    },
+    {
+      id: 'ventures',
+      keywords: ['agency','agencies','venture','own business','poise graphics','screaming llama','idy print','idy corp','principal','run a company','side business','company she runs','sudbury','airport','consulting'],
+      html: `<p>Alongside IDY Corp, she's built out two agency ventures:</p>
+             <ul>
+               <li><strong>Screaming Llama</strong> — a full-service marketing agency where she's <strong>Principal</strong>. Their team handles B2B and B2C work across retail, pharma, telecom, tech, airline and real estate, with Fortune 500 clients including <strong>BCE (Bell), Xerox, GSK, McKesson (Rexall)</strong> and <strong>Brookfield Asset Management</strong> (Royal LePage &amp; Johnston &amp; Daniel).</li>
+               <li><strong>Poise Graphics</strong> — a Mississauga-based design studio covering print, web, social and video. Recent work includes the EmployAbilities website, Rexall promotional materials, Royal LePage brochures, and a wall mural for the Region of Peel.</li>
+               <li><strong>IDY Print</strong> — a 29-year-old wide-format print and visual communications company (since 1996) where she leads marketing, working with brands like Booster Juice, Carlsberg and Chatters on everything from construction hoarding to acoustic wall systems.</li>
+               <li>She's also taken on independent consulting work, including a marketing engagement with the <strong>Sudbury Airport Community Development Corporation</strong>.</li>
+             </ul>
+             <p>In short: she's as comfortable building the strategy as she is running the agency that executes it.</p>`
+    },
+    {
+      id: 'projects',
+      keywords: ['project','impact','result','achievement','case study','example','campaign','portfolio','work she','shipped','launch'],
+      html: `<p>A few that show range across regulated, consumer and public-sector work:</p>
+             <ul>
+               <li><strong>IDY Corp</strong> — full-funnel ownership: 3–4% average social engagement, 20% email engagement rate, +20% YoY website traffic. On the print side, her team's work spans Belmont House (long-term care wall coverings) and construction hoarding for Booster Juice.</li>
+               <li><strong>Royal LePage</strong> — SEO, PPC and competitive analysis helped the brokerage rank <strong>#5 of 20,000+ reps and brokerages</strong>, earning recognition from the Toronto Star and Mississauga News. Poise Graphics has also produced their brochures and print collateral.</li>
+               <li><strong>Bell Canada</strong> — ran in-store launch campaigns for the iPhone X, Pixel 3, Galaxy Note9 and more, landing <strong>15% revenue above forecast</strong>.</li>
+               <li><strong>Xerox / GSK / Rexall</strong> — led creative and production for the Shingrix vaccine launch and Rexall's annual flu vaccine campaign, plus Poise Graphics designed Rexall's promotional materials — high-compliance pharma marketing under real scrutiny.</li>
+               <li><strong>Region of Peel</strong> &amp; <strong>EmployAbilities</strong> — public-sector and non-profit work through Poise Graphics: an interior wall mural for the Region of Peel and a full website build for EmployAbilities.</li>
+             </ul>
+             <p>Want the deeper story on any one of these?</p>`
+    },
+    {
+      id: 'skills',
+      keywords: ['skill','tool','software','stack','expertise','proficient','tech','platform','ai tool','seo','aeo','analytics','crm'],
+      html: `<p>Her stack spans strategy and execution:</p>
+             <ul>
+               <li><strong>CRM:</strong> Salesforce, HubSpot, PipeDrive, Zoho, ActiveCampaign</li>
+               <li><strong>Analytics:</strong> Google Ads, GA4, Tableau, SEMrush, Adobe Analytics</li>
+               <li><strong>SEO &amp; AEO:</strong> ScreamingFrog, WordPress, HTML/CSS, Hootsuite</li>
+               <li><strong>AI-assisted marketing:</strong> Claude, ChatGPT, Gemini, BloomAI — used for strategy and AEO, not just copy</li>
+               <li><strong>Production &amp; design:</strong> Adobe Creative Suite, print design, video editing, website design/dev — through her work at Poise Graphics and IDY Print</li>
+             </ul>
+             <p>Certifications: <strong>Google Ads</strong> and <strong>Google Analytics</strong> (2025, current), plus SEM Certification (2019).</p>`
+    },
+    {
+      id: 'fit',
+      keywords: ['fit','hire','why should','good for','right person','why you','why her','why samantha','should we'],
+      html: `<p>Four things stack in her favor:</p>
+             <p><strong>Breadth with depth.</strong> Fortune 500 experience across retail, pharma, telecom, tech, airline and real estate — for brands like Bell, Xerox, GSK, Rexall and Royal LePage — so she adapts to compliance-heavy and fast-moving environments alike.</p>
+             <p><strong>Operator, not just strategist.</strong> As Principal at Screaming Llama and marketing lead at IDY Corp, she's run budgets, vendor relations and production staff — not only campaigns — meaning she can own a P&amp;L-adjacent function, not just a content calendar.</p>
+             <p><strong>Proven under her own name.</strong> She's built and runs two agencies (Screaming Llama, Poise Graphics) that win and retain enterprise clients — that's a harder bar than executing someone else's strategy.</p>
+             <p><strong>Fluent in where marketing is heading.</strong> AI-assisted workflows and AEO aren't theoretical for her — they're part of how she already researches and optimizes.</p>`
+    },
+    {
+      id: 'education',
+      keywords: ['education','degree','school','certified','certification','university','study','studied','waterloo','mcmaster'],
+      html: `<p><strong>Master of Arts, Marketing Digital Experience &amp; Innovation</strong> — University of Waterloo (in progress, 2028)</p>
+             <p><strong>Bachelor of Arts, Sociology</strong> (Honours with Distinction) — McMaster University, 2024</p>
+             <p><strong>Marketing Degree, Digital Marketing</strong> — McMaster University, 2019</p>
+             <p><strong>Digital Graphic Design Diploma</strong> — Humber College</p>
+             <p>Plus current Google Ads and Google Analytics certifications (2025), and a SEM Certification (2019).</p>`
+    },
+    {
+      id: 'personality',
+      keywords: ['hobby','outside work','fun','personality','interest','free time','values','cause','causes','volunteer','philanthropy','give back','sustainable','green','eco','nutrition','health','open minded'],
+      html: `<p>A few things shape how she shows up outside client work:</p>
+             <ul>
+               <li><strong>Living green.</strong> Reduce, reuse, recycle isn't just a slogan for her — it's a habit, and it colours how she thinks about waste even in physical production work like print and signage.</li>
+               <li><strong>Health &amp; nutrition.</strong> She pays real attention to how she fuels and moves, and treats that same discipline as part of how she shows up for clients.</li>
+               <li><strong>Giving back.</strong> She volunteers her marketing skills for <strong>Healing Cycle</strong>, and puts time into causes spanning children's welfare, women's rights, cultural and animal rights, accessibility for people with varying cognitive and physical abilities, and underprivileged communities — including volunteering with <strong>AMA &amp; Autism Ontario</strong>.</li>
+               <li><strong>Open-minded by nature.</strong> It's part of why she moves comfortably between pharma compliance, real-estate hustle and scrappy agency work without missing a beat.</li>
+             </ul>
+             <p>She's also a member of the Canadian Marketing Association and Canadian Public Relations Society, staying plugged into where the industry's heading.</p>`
+    },
+    {
+      id: 'martial-arts',
+      keywords: ['martial art','karate','black belt','shodan','dojo'],
+      html: `<p>Since you asked — she's also a <strong>Shodan (1st-degree black belt)</strong>. She doesn't lead with it, but the same discipline that gets you through years of training shows up in how she runs a campaign: structured, patient under pressure, and comfortable putting in reps most people skip.</p>`
+    },
+    {
+      id: 'contact',
+      keywords: ['contact','reach','email','linkedin','connect','get in touch','call her','talk to her'],
+      html: `<p>Best ways to reach her:</p>
+             <ul>
+               <li>Email: <strong>samcox289@gmail.com</strong></li>
+               <li>LinkedIn: <strong>linkedin.com/in/samanthacox-cm</strong></li>
+               <li>Based in Mississauga, ON</li>
+             </ul>
+             <p>Feel free to reach out directly — she's actively exploring senior marketing leadership roles.</p>`
+    },
+    {
+      id: 'greeting',
+      keywords: ['hi','hello','hey','yo','sup','greetings','good morning','good afternoon'],
+      html: `<p>Hey there — good to meet you. I can walk you through Samantha's target roles, her biggest projects, her skill set, or why she'd be a strong fit for your team.</p><p>What would you like to dig into first?</p>`
+    }
+  ];
+
+  const fallback = `<p>I don't have a canned answer for that one yet — but I can tell you about Samantha's <strong>target roles</strong>, <strong>key projects</strong>, <strong>skills</strong>, or <strong>why she's a fit</strong> for your team. Try one of the suggestions below, or rephrase your question.</p>`;
+
+  const suggestedQuestions = [
+    "What roles are you targeting?",
+    "Tell me about a project with real impact",
+    "What agencies do you run?",
+    "What's your skill set?",
+    "Why would you be a great fit?",
+    "What's your education background?",
+    "What do you care about outside work?",
+    "How do I get in touch?"
+  ];
+
+  function matchIntent(text){
+    const t = text.toLowerCase();
+    let best = null, bestScore = 0;
+    intents.forEach(intent => {
+      let score = 0;
+      intent.keywords.forEach(k => { if (t.includes(k)) score += k.split(' ').length; });
+      if (score > bestScore){ bestScore = score; best = intent; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+
+  function addMessage(html, role){
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    const meta = document.createElement('span');
+    meta.className = 'meta';
+    meta.textContent = role === 'bot' ? "Sam's Assistant" : 'You';
+    div.appendChild(meta);
+    const body = document.createElement('div');
+    body.innerHTML = html;
+    div.appendChild(body);
+    messagesEl.appendChild(div);
+    scrollToBottom();
+  }
+
+  function scrollToBottom(){
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function showTyping(){
+    const t = document.createElement('div');
+    t.className = 'typing';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    messagesEl.appendChild(t);
+    scrollToBottom();
+  }
+
+  function hideTyping(){
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+  }
+
+  function respond(userText){
+    addMessage(escapeHtml(userText), 'user');
+    input.value = '';
+    showTyping();
+    const intent = matchIntent(userText);
+    const delay = 550 + Math.random() * 500;
+    setTimeout(() => {
+      hideTyping();
+      addMessage(intent ? intent.html : fallback, 'bot');
+      renderChips();
+    }, delay);
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderChips(){
+    chipsEl.innerHTML = '';
+    // shuffle a fresh set of 4 each time to keep it feeling alive
+    const pool = [...suggestedQuestions].sort(() => Math.random() - 0.5).slice(0, 4);
+    pool.forEach(q => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.textContent = q;
+      chip.addEventListener('click', () => respond(q));
+      chipsEl.appendChild(chip);
+    });
+  }
+
+  sendBtn.addEventListener('click', () => {
+    const val = input.value.trim();
+    if (val) respond(val);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter'){
+      const val = input.value.trim();
+      if (val) respond(val);
+    }
+  });
+
+  // ---------- Voice input ----------
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition){
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    let listening = false;
+
+    micBtn.addEventListener('click', () => {
+      if (listening) return;
+      listening = true;
+      micBtn.classList.add('listening');
+      recognition.start();
+    });
+    recognition.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      input.value = transcript;
+    };
+    recognition.onend = () => {
+      listening = false;
+      micBtn.classList.remove('listening');
+      const val = input.value.trim();
+      if (val) respond(val);
+    };
+    recognition.onerror = () => {
+      listening = false;
+      micBtn.classList.remove('listening');
+    };
+  } else {
+    micBtn.style.opacity = '0.35';
+    micBtn.style.cursor = 'not-allowed';
+    micBtn.title = 'Voice input not supported in this browser';
+  }
+
+  // ---------- Init ----------
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      addMessage(`<p>Hi, I'm the AI assistant for Samantha Cox's portfolio. I can walk you through her <strong>target roles</strong>, the <strong>agencies she runs</strong>, her <strong>key projects</strong>, <strong>skills</strong>, and why she might be the right fit — whether you're hiring or looking to work with her directly.</p><p>What would you like to know?</p>`, 'bot');
+      renderChips();
+    }, 300);
+  });
+})();
+</script>
+
+</body>
+</html>
